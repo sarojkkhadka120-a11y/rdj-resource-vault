@@ -16,8 +16,8 @@
       "date": "2026-12-06",
       "category": "claude-skills",
       "dmKeyword": "SKILL",
-      "heroImage": "/assets/ep01-hero.jpg",
-      "tileImage": "/assets/ep01-tile.jpg",
+      "heroImage": "/assets/ep01-hero.svg",
+      "tileImage": "/assets/ep01-tile.svg",
       "featured": true,
       "tags": ["Claude Code", "Skills", "Automation", "Video"],
       "resources": [
@@ -26,7 +26,7 @@
           "name": "I have ADHD",
           "tag": "Claude Skill",
           "category": "claude-skills",
-          "icon": "/assets/icon-claude.png",
+          "icon": "/assets/icon-claude.svg",
           "summary": "Stops giant walls of text by putting the short answer right at the very top.",
           "url": "https://github.com/topics/claude-code-skills",
           "badge": "01"
@@ -36,7 +36,7 @@
           "name": "Grokbot for X",
           "tag": "Live X Data",
           "category": "ai-tools",
-          "icon": "/assets/icon-x.png",
+          "icon": "/assets/icon-x.svg",
           "summary": "Connects Claude straight to X (Twitter) so it grabs live posts and news without you switching tabs.",
           "url": "https://github.com/topics/grok",
           "badge": "02"
@@ -46,7 +46,7 @@
           "name": "/brag",
           "tag": "Promo Video",
           "category": "claude-skills",
-          "icon": "/assets/icon-claude.png",
+          "icon": "/assets/icon-claude.svg",
           "summary": "Turns any app you build into a ready-to-post 20-second launch video in ~10 minutes for about $6.",
           "url": "https://github.com/topics/claude-code",
           "badge": "03"
@@ -56,7 +56,7 @@
           "name": "Claude Watch",
           "tag": "Video Analysis",
           "category": "open-source",
-          "icon": "/assets/icon-github.png",
+          "icon": "/assets/icon-github.svg",
           "summary": "Paste any video link — even an Instagram Reel — and Claude watches every second and gives you simple notes.",
           "url": "https://github.com/topics/claude-watch",
           "badge": "04"
