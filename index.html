@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RDJ — Resource Vault</title>
+  <meta name="description" content="Every AI tool, Claude skill, and link mentioned in RDJ videos — searchable, instant, zero fluff." />
+  <link rel="icon" type="image/png" href="/assets/rdj-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar-rail" aria-label="Primary navigation">
+      <button class="rail-btn is-active" data-nav="all" title="All Drops">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        <span>All</span>
+      </button>
+      <button class="rail-btn" data-nav="claude-skills" title="Claude Skills">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span>Skills</span>
+      </button>
+      <button class="rail-btn" data-nav="ai-tools" title="AI Tools">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+        <span>Tools</span>
+      </button>
+      <button class="rail-btn" data-nav="open-source" title="Open Source">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        <span>Repos</span>
+      </button>
+      <button class="rail-btn" data-nav="saved" title="Saved Links">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+        <span>Saved</span>
+        <span id="savedCountBadge" class="rail-badge" hidden>0</span>
+      </button>
+    </aside>
+    <div class="main-col">
+      <header class="top-nav">
+        <a href="/" class="brand-lockup" id="brandHomeLink">
+          <img src="/assets/rdj-logo.png" alt="RDJ" class="brand-logo" />
+          <span class="brand-wordmark">RDJ</span>
+          <span class="pill-badge">VAULT</span>
+        </a>
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="searchInput" class="text-input" type="search" placeholder="Search skills, episodes, or tools..." autocomplete="off" />
+          <kbd class="search-kbd">/</kbd>
+        </div>
+        <div class="top-actions">
+          <button id="latestDropBtn" class="button-secondary" type="button">Latest Drop</button>
+          <a id="subscribeCta" class="button-primary" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">Subscribe</a>
+        </div>
+      </header>
+      <section id="episodeFocus" class="episode-focus" hidden></section>
+      <main id="mainFeed" class="content-wrap">
+        <section id="heroSection" class="hero-banner" aria-label="Featured drop"></section>
+        <section class="filter-strip" aria-label="Filter categories">
+          <button class="pill-outline is-active" data-cat="all">All Drops</button>
+          <button class="pill-outline" data-cat="claude-skills">Claude Skills</button>
+          <button class="pill-outline" data-cat="ai-tools">AI Tools</button>
+          <button class="pill-outline" data-cat="open-source">Open Source</button>
+          <button class="pill-outline" data-cat="saved">Saved</button>
+        </section>
+        <section class="rail-section">
+          <div class="section-head">
+            <div class="section-title-group">
+              <span class="section-dot"></span>
+              <h2 class="section-heading">Latest Episodes</h2>
+              <span id="epCountPill" class="pill-badge">1</span>
+            </div>
+            <button id="showAllEpsBtn" class="button-ghost" type="button">All episodes</button>
+          </div>
+          <div id="episodesRail" class="episodes-rail"></div>
+        </section>
+        <section class="rail-section">
+          <div class="section-head">
+            <div class="section-title-group">
+              <span class="section-dot is-blue"></span>
+              <h2 id="resourcesHeading" class="section-heading">All Resources</h2>
+              <span id="resCountPill" class="pill-badge">4</span>
+            </div>
+            <span id="activeFilterLabel" class="ui-meta">Updated weekly · 3 drops/week</span>
+          </div>
+          <div id="resourcesGrid" class="resources-grid"></div>
+          <div id="emptyState" class="empty-card" hidden>
+            <div class="empty-title">No matching links found</div>
+            <div class="empty-sub">Try searching "Claude", "Grokbot", "brag", or clear your filter.</div>
+            <button id="resetSearchBtn" class="button-secondary" type="button">Reset filters</button>
+          </div>
+        </section>
+      </main>
+      <footer class="footer">
+        <div class="footer-brand">
+          <img src="/assets/rdj-logo.png" alt="RDJ" class="footer-logo" />
+          <div>
+            <div class="footer-title">RDJ Resource Vault</div>
+            <div class="footer-sub">Every link from every reel — organized for zero cognitive load.</div>
+          </div>
+        </div>
+        <div class="footer-links">
+          <a id="footerYt" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube</a>
+          <a id="footerIg" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a id="footerTt" href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer">TikTok</a>
+        </div>
+      </footer>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
